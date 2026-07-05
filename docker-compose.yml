@@ -1,0 +1,12 @@
+services:
+  ups-mqtt:
+    build: .
+    container_name: ups-mqtt
+    restart: unless-stopped
+    network_mode: host
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./main.py:/app/main.py:ro
